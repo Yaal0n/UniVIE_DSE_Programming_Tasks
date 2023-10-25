@@ -20,6 +20,7 @@ public class MultByThree extends BaseOperation{
 				int result = multByBase();
 				
 				output.put(result);	
+//				System.out.println("MultByThree result: " + result);
 //				System.out.println("MultBy3 running");	
 			}
 			
