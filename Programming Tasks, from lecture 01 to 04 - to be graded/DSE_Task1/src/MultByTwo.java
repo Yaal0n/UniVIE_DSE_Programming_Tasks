@@ -1,5 +1,4 @@
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class MultByTwo extends BaseOperation{
@@ -18,12 +17,9 @@ public class MultByTwo extends BaseOperation{
 		try {
 			while(Thread.currentThread().isAlive()) {
 				int result = multByBase();
-				
+
 				output.put(result);	
-//				System.out.println("MultByTwo result: " + result);
-//				System.out.println("MultBy3 running");	
 			}
-			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -34,7 +30,9 @@ public class MultByTwo extends BaseOperation{
 		int result = 0;
 		
 		try {
+
 			result = baseTwo*input.take();	
+
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

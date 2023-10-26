@@ -1,5 +1,4 @@
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class MultByFive extends BaseOperation{
@@ -20,10 +19,7 @@ public class MultByFive extends BaseOperation{
 				int result = multByBase();
 				
 				output.put(result);
-//				System.out.println("MultByFive result: " + result);
-//				System.out.println("MultBy5 running");	
 			}
-			
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

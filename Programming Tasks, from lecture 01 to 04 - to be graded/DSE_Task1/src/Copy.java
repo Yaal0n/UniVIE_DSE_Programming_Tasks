@@ -1,6 +1,5 @@
 import java.util.ArrayList;
 import java.util.concurrent.BlockingQueue;
-import java.util.concurrent.LinkedBlockingDeque;
 import java.util.concurrent.LinkedBlockingQueue;
 
 public class Copy extends BaseOperation{
@@ -13,14 +12,12 @@ public class Copy extends BaseOperation{
 	public Copy(BlockingQueue<Integer> newInput, BlockingQueue<Integer> firstOutput, BlockingQueue<Integer> secondOutput, BlockingQueue<Integer> thirdOutput, BlockingQueue<Integer> fourthOutput, int newAmount) {
 		input = newInput;
 		
-		
 		outputs.add(firstOutput);
 		outputs.add(secondOutput);
 		outputs.add(thirdOutput);
 		outputs.add(fourthOutput);
 		
 		numberAmount = newAmount;
-		
 	}
 	
 
@@ -28,15 +25,13 @@ public class Copy extends BaseOperation{
 	public void run() {
 		try {
 			while(Thread.currentThread().isAlive() && counter < numberAmount) {
+				numberToCopy = input.take();
 
-//				System.out.println("Copy waiting");
-				numberToCopy = input.take();	
-				
 				for(var copy:outputs) {
-//					input.add(input.element());
+
 					copy.put(numberToCopy);
 				}
-//				System.out.println("Copy input: " + numberToCopy);	
+
 				counter++;
 			}
 			Thread.currentThread().interrupt();
@@ -48,7 +43,6 @@ public class Copy extends BaseOperation{
 
 	@Override
 	public int multByBase() {
-		// TODO Auto-generated method stub
 		return 0;
 	}
 	

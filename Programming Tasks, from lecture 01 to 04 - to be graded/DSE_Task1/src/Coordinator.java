@@ -39,6 +39,7 @@ public class Coordinator {
 		executor.submit(multByFive);
 		executor.submit(inMerge);
 		
+		executor.shutdown();
 	}
 
 }

@@ -8,58 +8,39 @@ import java.util.HashSet;
 
 public class InMerge extends BaseOperation {
 	private BlockingQueue<Integer> output = new LinkedBlockingDeque<Integer>();
-//	private ArrayList<BlockingQueue<Integer>> input = new ArrayList<BlockingQueue<Integer>>(3);
 	private BlockingQueue<Integer> input = new LinkedBlockingDeque<Integer>();
+	private ArrayList<Integer> alreadyCalculated = new ArrayList<Integer>();
 
 	public InMerge(BlockingQueue<Integer> mergeInput, BlockingQueue<Integer> copyInput) {
-//		input.add(multBy2Out);
-//		input.add(multBy3Out);
-//		input.add(multBy5Out);
 		input = mergeInput;
 		output = copyInput;
 	}
 
 	@Override
 	public void run() {
-		try {
-			while(Thread.currentThread().isAlive()) {
-				ArrayList<Integer> sortedList = new ArrayList<Integer>();
-				
-				
-				while(!hasThreeDistinctValues(sortedList)) {
-					sortedList.add(input.take());
-				}
-				
-				Collections.sort(sortedList);
+	    try {
+	        while (Thread.currentThread().isAlive()) {
+	            Set<Integer> distinctValues = new HashSet<>();
 
-				for(int sortedNumber:sortedList) {
-					output.put(sortedNumber);
-//					System.out.println("Mergenumber sorted: " + sortedNumber);
-				}
-			}
-						
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
+	            while (distinctValues.size() < 3) {
+	                int nextValue = input.take();
+	                if(!alreadyCalculated.contains(nextValue)) {
+	                	distinctValues.add(nextValue);
+	                	alreadyCalculated.add(nextValue);
+	                }
+	                
+	            }
 
-	private boolean hasThreeDistinctValues(ArrayList<Integer> sortedList) {
-		if(sortedList.size() != 3) {
-			return false;
-		}
-		
-		ArrayList<Integer> distinctValues = new ArrayList<Integer>();
-//		Set<Integer> distinctValueSet = new HashSet<Integer>();
-		
-		for(int multipliedValue:sortedList) {
-			if(!distinctValues.contains(multipliedValue)) {
-				distinctValues.add(multipliedValue);
-			}
-		}
-		
-		sortedList = distinctValues;
-		
-		return sortedList.size() == 3;
+	            ArrayList<Integer> sortedList = new ArrayList<>(distinctValues);
+	            Collections.sort(sortedList);
+
+	            for (int sortedNumber : sortedList) {
+	                output.put(sortedNumber);
+	            }
+	        }
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	    }
 	}
 
 	@Override

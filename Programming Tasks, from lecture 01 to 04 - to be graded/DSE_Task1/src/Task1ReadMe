@@ -1,18 +1,24 @@
-My output of 20 Hamming numbers: 1, 2, 3, 5, 4, 6, 10, 6, 9, 15, 10, 15, 25, 8, 12, 20, 12, 18, 30, 20
+My output of 20 Hamming numbers: 1, 2, 3, 5, 4, 6, 9, 10, 15, 25, 8, 12, 20, 18, 27, 30, 45, 50, 75, 16
 
 Example output from Task specification: 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 18, 20, 24, 25, 27, 30, 32, 36... 
 
 Differences:
 While the example output consists of the first 20 Hamming numbers sorted in ascending order, my generated output contains 20 Hamming numbers in no distinct order.
-Additionally some numbers are duplicated (e.g. 6, 10, 12, 15, 20). While the order and cardinality of my input seems to be different to the example output, 
-my application seems to always generate Hamming numbers and therefore should be implemented correctly (tested java program with 10, 20, 50 & 100 Hamming numbers).
+While the order and cardinality of my input seems to be different to the example output, my application seems to always generate Hamming numbers and therefore should be implemented correctly (tested java program with 10, 20, 50 & 100 Hamming numbers).
+The first versions of this program printed out duplicates, this was due to some multBy-operations having the same results, I removed duplicates by comparing new multBy-results with already calculated values in the inMerge class.
 
 Cause of differences:
-I think the difference seems to be because of the general concurrent architecture of the program. As the multiplication operations are running concurrently, some of them can finish faster than other threads
-and therefore the output is not sorted like the example output. 
-Additionally there are some duplicates in my output, because the multBy-operations sometimes produce the same result e.g. 2 and 3 are in the input queue:
-multBy2 outputs (2*2): 4
-multBy2 outputs (2*3): 6
-multBy3 outputs (3*2): 6
-multBy3 outputs (3*3): 9
+Even though inMerge sorts three distinct values it gets from the multBy operations, print still seems to be display them in no specific order.
+My assumption is, that the print operation takes the values from different run-iterations of the inMerge class, because inMerge and print run simultaneously.
 
+For example:
+inMerge 1st run:
+1,2,3
+
+inMerge 2nd run:
+4,5,6
+
+inMerge 3rd run:
+8,9,10
+
+Print takes: 1 (1st run), 9 (3rd run), 6 (2nd run) and so on
