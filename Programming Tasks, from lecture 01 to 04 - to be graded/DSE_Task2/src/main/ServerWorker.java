@@ -39,18 +39,46 @@ public class ServerWorker implements Runnable {
 	
 	private void receiveMessageObject() throws IOException {
 		Marshaller con = new Marshaller();
-		String receivedM = new String(dataIn.readUTF());
-		System.out.println("Server received String:  " + receivedM);
 		
-		String mObject = new String(dataIn.readUTF());
-		MessageObject result = con.unMarshall(mObject);
-		System.out.println("Server received: " + result);
+		// 1)
+		int receivedM = dataIn.readInt();
+		System.out.println("1) Server received number to increment:  " + receivedM);
+		receivedM++;
+		dataOut.writeInt(receivedM);
+		
+
+		// 2)
+
+		int dataLength = dataIn.readInt();
+		byte[] receivedData = new byte[dataLength];
+		dataIn.readFully(receivedData);
+		MessageObject result = con.unMarshall(receivedData);
+		System.out.println("2) Server received: " + result);
 		
 		result.incrementNumber();
 		
+		dataOut.writeInt(dataLength);
+		dataOut.flush();
+		dataOut.write(con.marshallMessageObject(result));
+		dataOut.flush();
 		
 		
-		dataOut.writeUTF(con.marshallMessageObject(result));
+		// 3)
+		for(int i = 0; i < 1000; i++) {
+			int dataLengthOfBlob = dataIn.readInt();
+			byte[] dataBlobReceived = new byte[dataLengthOfBlob];
+			dataIn.readFully(dataBlobReceived);
+			
+			System.out.println("3) Server received: " + dataBlobReceived);
+			
+			dataOut.writeInt(dataBlobReceived.length);
+			dataOut.flush();
+			dataOut.write(dataBlobReceived);
+			dataOut.flush();
+			System.out.println("Server sent dataBlob back");	
+		}
+				
+//		dataOut.writeUTF(con.marshallMessageObject(result));
 	}
 
 	
