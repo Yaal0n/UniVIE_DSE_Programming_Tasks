@@ -4,11 +4,11 @@ Example output from Task specification: 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 16, 
 
 Differences:
 While the example output consists of the first 20 Hamming numbers sorted in ascending order, my generated output contains 20 Hamming numbers in no distinct order.
-While the order and cardinality of my input seems to be different to the example output, my application seems to always generate Hamming numbers and therefore should be implemented correctly (tested java program with 10, 20, 50 & 100 Hamming numbers).
+While the order of my input seems to be different to the example output, my application seems to always generate Hamming numbers and therefore should be implemented correctly (tested java program with 10, 20, 50 & 100 Hamming numbers).
 The first versions of this program printed out duplicates, this was due to some multBy-operations having the same results, I removed duplicates by comparing new multBy-results with already calculated values in the inMerge class.
 
 Cause of differences:
-Even though inMerge sorts three distinct values it gets from the multBy operations, print still seems to be display them in no specific order.
+Even though inMerge sorts three distinct values it gets from the multBy operations, print still seems to be displaying them in no specific order.
 My assumption is, that the print operation takes the values from different run-iterations of the inMerge class, because inMerge and print run simultaneously.
 
 For example:
