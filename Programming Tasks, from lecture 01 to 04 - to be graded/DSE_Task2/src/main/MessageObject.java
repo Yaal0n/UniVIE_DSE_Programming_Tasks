@@ -1,8 +1,8 @@
 package main;
 
-import java.io.Serializable;
+
 import java.util.Arrays;
-import java.util.Date;
+
 
 public class MessageObject {
 	private int number;
@@ -16,7 +16,7 @@ public class MessageObject {
 		senderName = sender;
 		timestamp = currentTime;
 		dataBlob = new byte[dataBlobSize];
-		System.out.println("Datablobsize: " + dataBlobSize);
+//		System.out.println("Datablobsize: " + dataBlobSize);
 		Arrays.fill(dataBlob, (byte) 0);
 		
 	}
@@ -25,9 +25,6 @@ public class MessageObject {
 		this(numberToIncrement, sender, System.currentTimeMillis(), dataBlobSize);
 	}
 	
-//	public MessageObject(int numberToIncrement, String sender, long time) {
-//		this(numberToIncrement, sender, time, kibiByteInByte);
-//	}
 	
 	public MessageObject(int numberToIncrement, String sender, long currentTime, byte[] newDataBlob) {
 		number = numberToIncrement;
@@ -54,6 +51,10 @@ public class MessageObject {
 	
 	public byte[] getDataBlob() {
 		return dataBlob;
+	}
+	
+	public int getDataBlobSize() {
+		return dataBlob.length;
 	}
 	
 	public void setTimestamp(long time) {
