@@ -1,4 +1,4 @@
-package main;
+package server;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -7,8 +7,15 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.Socket;
 
-public class TCPServerWorker implements Runnable {
+import helpers.Marshaller;
+import helpers.MessageObject;
+import helpers.Subtasks;
+
+public class TCPServerWorker implements Runnable, Subtasks {
 	private Socket socket;
+	Marshaller con = new Marshaller();
+//	private OutputStream outputStream;
+//	private InputStream inputStream;
 	private DataOutputStream dataOutputStream;
 	private DataInputStream dataInputStream;
 	private int iterationAmount;
@@ -27,29 +34,31 @@ public class TCPServerWorker implements Runnable {
 		        DataOutputStream dataOut = new DataOutputStream(outputStream);
 		        DataInputStream dataIn = new DataInputStream(inputStream);
 			) {
-			//increment1();
+
 			dataOutputStream = dataOut;
 			dataInputStream = dataIn;
-			receiveMessageObject();
+
+			subtask1();
+			subtask2();
+			subtask3();
+
+			socket.close();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		
 	}
-	
-	private void receiveMessageObject() throws IOException {
-		Marshaller con = new Marshaller();
-		
-		// 1)
+
+	@Override
+	public void subtask1() throws IOException {
 		int receivedM = dataInputStream.readInt();
 		System.out.println("Subtask 1) Server received number to increment:  " + receivedM);
 		receivedM++;
 		dataOutputStream.writeInt(receivedM);
-		
+	}
 
-		// 2)
-
+	@Override
+	public void subtask2() throws IOException {
 		int dataLength = dataInputStream.readInt();
 		int dataBlobSize = dataInputStream.readInt();
 		byte[] receivedData = new byte[dataLength];
@@ -65,8 +74,10 @@ public class TCPServerWorker implements Runnable {
 		dataOutputStream.write(con.marshallMessageObject(result));
 		dataOutputStream.flush();
 		
-		
-		// 3)
+	}
+
+	@Override
+	public void subtask3() throws IOException {
 		for(int i = 0; i < iterationAmount; i++) {
 			int messageDataLength = dataInputStream.readInt();
 			int dataBlobLength = dataInputStream.readInt();
@@ -85,8 +96,7 @@ public class TCPServerWorker implements Runnable {
 		}
 		
 		System.out.println("Subtask 3) Server-" + id + " finished!");
-				
-//		dataOut.writeUTF(con.marshallMessageObject(result));
+		
 	}
 
 	

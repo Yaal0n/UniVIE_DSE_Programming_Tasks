@@ -1,14 +1,16 @@
-package main;
+package client;
 
 
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import helpers.EProtocolType;
+
 
 public class ClientHandler {
-	private static EProtocolType protocolType = EProtocolType.TCP;
-	private final static int clientAmount = 2;
+	private static EProtocolType protocolType = EProtocolType.UDP;
+	private final static int clientAmount = 1;
 	private final static int iterationAmount = 1000;
 	
 	public static void main(String[] args) throws IOException {
@@ -23,7 +25,7 @@ public class ClientHandler {
 					client = new SimpleTCPClient(iterationPerClient, i);
 					break;
 				case UDP:
-					client = new SimpleUDPClient(iterationPerClient);
+					client = new SimpleUDPClient(iterationPerClient, i);
 					break;
 				default:
 					break;
@@ -36,6 +38,8 @@ public class ClientHandler {
 		}
 		
 		executor.shutdown();
+		
+		System.out.println("Protocol: " + protocolType + ", Iterations: " + iterationAmount);
 		
 	}
 }
