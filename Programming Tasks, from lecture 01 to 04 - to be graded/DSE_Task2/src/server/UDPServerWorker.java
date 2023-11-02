@@ -29,6 +29,7 @@ public class UDPServerWorker implements Runnable, Subtasks {
 //			reiceiveMessageObject();
 			subtask1();
 			subtask2();
+			subtask3();
 			socket.close();
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
@@ -113,7 +114,20 @@ public class UDPServerWorker implements Runnable, Subtasks {
 
 	@Override
 	public void subtask3() throws IOException {
-		// TODO Auto-generated method stub
+		for(int i = 0; i < iterationAmount; i++) {
+			byte[] messageObjectSize = new byte[1000];
+			DatagramPacket sizeInfo = new DatagramPacket(messageObjectSize, messageObjectSize.length);
+			socket.receive(sizeInfo);
+			
+			int messageObjectLength = ByteBuffer.wrap(sizeInfo.getData()).getInt();
+			
+			byte[] messageObject = new byte[messageObjectLength];
+			DatagramPacket receivedMessageObject = new DatagramPacket(messageObject, messageObject.length, sizeInfo.getAddress(), sizeInfo.getPort());
+			socket.receive(receivedMessageObject);
+			
+			socket.send(receivedMessageObject);
+			
+		}
 		
 	}
 

@@ -111,7 +111,7 @@ public class SimpleTCPClient implements Runnable, Subtasks{
 			sumTransmissionTime += dataBlobResult.getTimestamp() - messageWithDataBlob.getTimestamp();
 		}
 		
-		avgTransmissionTime = sumTransmissionTime/1000;
+		avgTransmissionTime = sumTransmissionTime/iterationAmount;
 		System.out.println("Subtask 3) Client-" + id + " average transmission time of dataBlob with " + amountKibiByte + " kiB size: " + avgTransmissionTime + " ms, Sum: " + sumTransmissionTime + " ms");
 		
 	}

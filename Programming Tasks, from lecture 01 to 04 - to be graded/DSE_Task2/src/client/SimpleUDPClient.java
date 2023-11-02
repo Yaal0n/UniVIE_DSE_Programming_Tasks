@@ -33,7 +33,7 @@ public class SimpleUDPClient implements Runnable, Subtasks{
 			socket = new DatagramSocket();
 			subtask1();
 			subtask2();
-//			subtask3();
+			subtask3();
 		} catch (SocketException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -118,17 +118,24 @@ public class SimpleUDPClient implements Runnable, Subtasks{
 			DatagramPacket packetWithMessageObject = new DatagramPacket(messageObjectWithDataBlob, messageObjectWithDataBlob.length, host, port);
 		
 			
-			int dataBlobSize = messageWithBlob.getDataBlobSize();
-			byte[] blobSizeInfo = ByteBuffer.allocate(integerInByte).putInt(dataBlobSize).array();
-			DatagramPacket packetWithBlobSizeInfo = new DatagramPacket(blobSizeInfo, blobSizeInfo.length, host, port);
+			int messageObjectSize = messageObjectWithDataBlob.length;
+			byte[] sizeInfo = ByteBuffer.allocate(integerInByte).putInt(messageObjectSize).array();
+			DatagramPacket packetWithSizeInfo = new DatagramPacket(sizeInfo, sizeInfo.length, host, port);
 		
-			socket.send(packetWithBlobSizeInfo);
+			socket.send(packetWithSizeInfo);
 			socket.send(packetWithMessageObject);
 			
+			byte[] receivedMessageObject = new byte[messageObjectSize];
+			DatagramPacket messageObject = new DatagramPacket(receivedMessageObject, receivedMessageObject.length);
+			socket.receive(messageObject);
 			
+			MessageObject mj = converter.unMarshall(receivedMessageObject, messageWithBlob.getDataBlobSize());
+			mj.setTimestamp(System.currentTimeMillis());
 			
+			sumTransmissionTime += mj.getTimestamp() - messageWithBlob.getTimestamp();
 		}
-		
+		avgTransmissionTime = sumTransmissionTime/iterationAmount;
+		System.out.println("Subtask 3) Client-" + id + " average transmission time of dataBlob with " + amountKibiByte*kibiByte + " kiB size: " + avgTransmissionTime + " ms, Sum: " + sumTransmissionTime + " ms");
 	}
 
 }
