@@ -9,7 +9,6 @@ public class Client {
 			System.out.println(clientProxy.goodbye("DSE"));
 			clientProxy.doesntExistOnServer();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		

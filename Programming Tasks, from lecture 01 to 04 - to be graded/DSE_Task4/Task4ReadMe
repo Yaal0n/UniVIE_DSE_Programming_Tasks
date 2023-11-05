@@ -1,0 +1,4 @@
+To run:
+	execute ServerRequestHandler and then Client
+
+Both instances should display what they are sending/receiving and also the exception when a non-existent method is invoked on the remoteObject
