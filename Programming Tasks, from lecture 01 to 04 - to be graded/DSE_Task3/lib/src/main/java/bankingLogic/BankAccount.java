@@ -63,7 +63,6 @@ public class BankAccount implements Runnable{
 			try {
 				processTransaction(transactions.take());
 			} catch (InvalidTransactionException | InterruptedException | NotEnoughMoneyException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		}

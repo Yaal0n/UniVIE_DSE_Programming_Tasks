@@ -46,14 +46,11 @@ public interface SOAPBankService {
 
     /**
      * 
-     * @param parameters
      * @return
      *     returns dse.univie.ac.at.DisplayOverviewResponse
      */
     @WebMethod(action = "DisplayAuditOverview")
     @WebResult(name = "displayOverviewResponse", targetNamespace = "dse.univie.ac.at", partName = "parameters")
-    public DisplayOverviewResponse displayAuditOverview(
-        @WebParam(name = "displayOverviewRequest", targetNamespace = "dse.univie.ac.at", partName = "parameters")
-        DisplayOverviewRequest parameters);
+    public DisplayOverviewResponse displayAuditOverview();
 
 }

@@ -15,14 +15,14 @@ public class BankServer {
 	public static void main(String[] args) {
 		String address = "http://localhost:8011/SOAPBankService";
 		
-//		
-//		try {
-//			Endpoint.publish(address, new BankRemoteObject());
-//		} catch (RemoteException e) {
-//			// TODO Auto-generated catch block
-//			e.printStackTrace();
-//		}
-//		
+		
+		try {
+			Endpoint.publish(address, new BankRemoteObject());
+		} catch (RemoteException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
 		
 		System.out.println("Listening: " + address);
 		
