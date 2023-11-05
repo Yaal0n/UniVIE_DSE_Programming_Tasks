@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:tns="dse.univie.ac.at"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                  name="DSE"
+                  targetNamespace="dse.univie.ac.at">
+  <!--
+      The `types` element defines the data types (XML elements)
+      that are used by the web service.
+   -->
+  <wsdl:types>
+    <xsd:schema targetNamespace="dse.univie.ac.at">
+	  <xsd:element name="transferMoney">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="senderAccountID" type="xsd:integer"/>
+            <xsd:element name="receiverAccountID" type="xsd:integer"/>
+            <xsd:element name="amountMoney" type="xsd:double"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+      <xsd:element name="transferMoneyResponse" type="xsd:boolean"/>
+      
+      <xsd:element name="auditBankCapitalResponse" type="xsd:boolean"/>
+      
+      
+  
+    <!-- Define an empty element for displayOverview -->
+      <xsd:element name="displayOverviewRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+          <!-- No elements in the sequence (empty) -->
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+ 
+      <xsd:element name="displayOverviewResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+          <!-- No elements in the sequence (empty) -->
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      
+    </xsd:schema>
+  </wsdl:types>
+
+
+  <!--
+      A wsdl `message` element is used to define a message
+      exchanged between a web service, consisting of zero
+      or more `part`s.
+   -->
+  <wsdl:message name="TransferMoneyRequest">
+    <wsdl:part element="tns:transferMoney" name="parameters"/>
+  </wsdl:message>
+
+  <wsdl:message name="TransferMoneyResponse">
+    <wsdl:part element="tns:transferMoneyResponse" name="parameters"/>
+  </wsdl:message>
+  
+  <wsdl:message name="AuditBankCapitalRequest">
+  </wsdl:message>
+  
+  <wsdl:message name="AuditBankCapitalResponse">
+    <wsdl:part name="auditBankCapitalResponse" element="tns:auditBankCapitalResponse"/>
+  </wsdl:message>
+  
+  <wsdl:message name="DisplayAuditOverviewRequest">
+	  <wsdl:part name="parameters" element="tns:displayOverviewRequest"/>
+  </wsdl:message>
+  
+  <wsdl:message name="DisplayAuditOverviewResponse">
+	  <wsdl:part name="parameters" element="tns:displayOverviewResponse"/>
+  </wsdl:message>
+  
+  <!--
+  <wsdl:message name="DisplayAuditOverviewRequest">
+  </wsdl:message>
+  
+  <wsdl:message name="DisplayAuditOverviewResponse">
+  </wsdl:message>-->
+  
+  <!--
+      A WSDL `portType` is used to combine multiple `message`s
+      (e.g. input, output) into a single operation.
+
+      Here we define synchronous (input/output) operations
+      and the `message`s that must be used for each.
+   -->
+  <wsdl:portType name="SOAPBankService">
+    <wsdl:operation name="transferMoney">
+      <wsdl:input message="tns:TransferMoneyRequest"/>
+      <wsdl:output message="tns:TransferMoneyResponse"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="auditBankCapital">
+      <wsdl:input message="tns:AuditBankCapitalRequest"/>
+      <wsdl:output message="tns:AuditBankCapitalResponse"/>
+    </wsdl:operation>
+    
+    <wsdl:operation name="displayAuditOverview">
+      <wsdl:input message="tns:DisplayAuditOverviewRequest"/>
+      <wsdl:output message="tns:DisplayAuditOverviewResponse"/>
+    </wsdl:operation>
+
+
+
+  </wsdl:portType>
+
+  <!--
+      The `binding` element defines exactly how each
+      `operation` will take place over the network.
+      In this case, we are using SOAP.
+   -->
+  <wsdl:binding name="DSEPTSOAP" type="tns:SOAPBankService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    
+    <wsdl:operation name="transferMoney">
+      <soap:operation soapAction="TransferMoney"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+       </wsdl:output>
+      </wsdl:operation>
+      
+    <wsdl:operation name="auditBankCapital">
+      <soap:operation soapAction="AuditBankCapital"/>
+      <wsdl:input>
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    
+    
+    <wsdl:operation name="displayAuditOverview">
+      <soap:operation soapAction="DisplayAuditOverview"/>
+      <wsdl:input>
+		  <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output>
+		  <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation> 
+    
+  </wsdl:binding>
+
+
+  <!--
+      The `service` element finally says where the service
+      can be accessed from - in other words, its endpoint.
+   -->
+  <wsdl:service name="SOAPBankService">
+    <wsdl:port binding="tns:DSEPTSOAP" name="SOAPBankService">
+      <soap:address location="http://localhost:8011/SOAPBankService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
