@@ -35,10 +35,8 @@ public class SimpleUDPClient implements Runnable, Subtasks{
 			subtask2();
 			subtask3();
 		} catch (SocketException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		
@@ -71,33 +69,27 @@ public class SimpleUDPClient implements Runnable, Subtasks{
 		DatagramPacket blobSizeInfo = new DatagramPacket(dataBlobsizeMessage, dataBlobsizeMessage.length, host, port);
 		socket.send(blobSizeInfo);
 		
-		System.out.println("Client sent blobsize");
+
 		
 		MessageObject clientMessage = new MessageObject(5, "UDP Client", amountKibiByte*kibiByte);
 		byte[] messageObject = converter.marshallMessageObject(clientMessage);
-		
-		System.out.println("Cleitn sending mjobject size");
+
 		byte[] messageObjectSize = ByteBuffer.allocate(integerInByte).putInt(messageObject.length).array();
 		DatagramPacket mObjectSize = new DatagramPacket(messageObjectSize, messageObjectSize.length, host, port);
 		socket.send(mObjectSize);
 		
-		System.out.println("Client send mjobect size:" + messageObjectSize.length);;
 		
 		DatagramPacket requestWithMessageObject = new DatagramPacket(messageObject, messageObject.length, host, port);
 		socket.send(requestWithMessageObject);
 		
-		System.out.println("Client sent messageobject: " + messageObject.length);
 		
 		byte[] msgObjectSize = new byte[1000];
 		DatagramPacket reply = new DatagramPacket(msgObjectSize, msgObjectSize.length);
-		System.out.println("CLIENT KEMMA 1");
 		
 		socket.receive(reply);	
 
-		System.out.println("CLIENT KEMMA 2");
 		int size = ByteBuffer.wrap(reply.getData()).getInt();
-		
-		System.out.println("Client received messageobject");
+
 		byte[] incrementedMsgObject = new byte[size];
 		DatagramPacket incrMsgObject = new DatagramPacket(incrementedMsgObject, incrementedMsgObject.length);
 		socket.receive(incrMsgObject);
@@ -135,7 +127,7 @@ public class SimpleUDPClient implements Runnable, Subtasks{
 			sumTransmissionTime += mj.getTimestamp() - messageWithBlob.getTimestamp();
 		}
 		avgTransmissionTime = sumTransmissionTime/iterationAmount;
-		System.out.println("Subtask 3) Client-" + id + " average transmission time of dataBlob with " + amountKibiByte*kibiByte + " kiB size: " + avgTransmissionTime + " ms, Sum: " + sumTransmissionTime + " ms");
+		System.out.println("Subtask 3) Client-" + id + " average transmission time of dataBlob with " + amountKibiByte + " kiB size: " + avgTransmissionTime + " ms, Sum: " + sumTransmissionTime + " ms");
 	}
 
 }

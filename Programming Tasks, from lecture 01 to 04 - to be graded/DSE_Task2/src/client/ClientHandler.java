@@ -9,8 +9,8 @@ import helpers.EProtocolType;
 
 
 public class ClientHandler {
-	private static EProtocolType protocolType = EProtocolType.UDP;
-	private final static int clientAmount = 1;
+	private static EProtocolType protocolType = EProtocolType.TCP;
+	private final static int clientAmount = 4;
 	private final static int iterationAmount = 1000;
 	
 	public static void main(String[] args) throws IOException {

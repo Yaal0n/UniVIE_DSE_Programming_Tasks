@@ -11,8 +11,8 @@ import helpers.EProtocolType;
 
 public class ServerHandler {
 	private static int port = 1254;
-	private static EProtocolType protocolType = EProtocolType.UDP;
-	private final static int serverAmount = 1;
+	private static EProtocolType protocolType = EProtocolType.TCP;
+	private final static int serverAmount = 4;
 	private final static int iterationAmount = 1000;
 	
 	
@@ -54,15 +54,6 @@ public class ServerHandler {
 		}
 		
 		executor.shutdown();
-		
-//		if(tcpSocket != null) {
-//			tcpSocket.close();
-//		}
-//		
-//		if(udpSocket != null) {
-//			udpSocket.close();
-//		}
-		
 		System.out.println("Protocol: " + protocolType + ", Iterations: " + iterationAmount);
 		
 	}

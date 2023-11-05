@@ -26,28 +26,14 @@ public class UDPServerWorker implements Runnable, Subtasks {
 	@Override
 	public void run() {
 		try {
-//			reiceiveMessageObject();
 			subtask1();
 			subtask2();
 			subtask3();
 			socket.close();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
-	}
-
-	private void reiceiveMessageObject() throws IOException{
-		byte[] buffer = new byte[1000];
-		
-		while(true) {
-			DatagramPacket request = new DatagramPacket(buffer, buffer.length);
-			socket.receive(request);
-			
-			DatagramPacket reply = new DatagramPacket(request.getData(), request.getLength(), request.getAddress(), request.getPort());
-			socket.send(reply);
-		}
 	}
 
 	@Override
@@ -70,46 +56,31 @@ public class UDPServerWorker implements Runnable, Subtasks {
 	public void subtask2() throws IOException {
 		byte[] buffer = new byte[1000];
 		DatagramPacket request = new DatagramPacket(buffer, buffer.length);
+		
 		socket.receive(request);
-		
 		int dataBlobSize = ByteBuffer.wrap(request.getData()).getInt();
-		
-		System.out.println("Server received blobsize: " + dataBlobSize);
 		
 		byte[] messageSize = new byte[1000];
 		DatagramPacket messageSizeRequest = new DatagramPacket(messageSize, messageSize.length);
 		socket.receive(messageSizeRequest);
 		
 		int messageObjectSize = ByteBuffer.wrap(messageSizeRequest.getData()).getInt();
-		
 		byte[] messageObject = new byte[messageObjectSize];
 		DatagramPacket messageObjectRequest = new DatagramPacket(messageObject, messageObject.length);
+		
 		socket.receive(messageObjectRequest);
-		
-		
 		MessageObject receivedMessageObject = converter.unMarshall(messageObject, dataBlobSize);
-		System.out.println("Subtask 2) Server received: " + receivedMessageObject);
 		receivedMessageObject.incrementNumber();
-		
-		System.out.println("Kummts do her");
-		
+	
 		byte[] incrementedMessageObject = converter.marshallMessageObject(receivedMessageObject);
 		int incrementedMsgObjectSize = incrementedMessageObject.length;
 		
-		System.out.println("SÖRAVS SIZE: " + incrementedMsgObjectSize);
 		byte[] msgObjectSizeInfo = ByteBuffer.allocate(integerInByte).putInt(incrementedMsgObjectSize).array();
-        System.out.println("msgobjectsizeinfo: " + msgObjectSizeInfo.length);
 		DatagramPacket messageObjectSizeReply = new DatagramPacket(msgObjectSizeInfo, msgObjectSizeInfo.length, messageObjectRequest.getAddress(), messageObjectRequest.getPort());;
-		System.out.println("kurz vorm senden da server");
-		
-		
 		socket.send(messageObjectSizeReply);	
 		
 		DatagramPacket mjObject = new DatagramPacket(incrementedMessageObject, incrementedMessageObject.length, messageObjectRequest.getAddress(), messageObjectRequest.getPort());
 		socket.send(mjObject);
-		System.out.println("kurz vorm senden da server2");
-//		
-		System.out.println("Server sent incremented messageobject");
 	}
 
 	@Override
@@ -128,6 +99,7 @@ public class UDPServerWorker implements Runnable, Subtasks {
 			socket.send(receivedMessageObject);
 			
 		}
+		System.out.println("Subtask 3) Server-" + id + " finished!");
 		
 	}
 

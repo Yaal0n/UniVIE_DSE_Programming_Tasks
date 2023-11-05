@@ -14,8 +14,6 @@ import helpers.Subtasks;
 public class TCPServerWorker implements Runnable, Subtasks {
 	private Socket socket;
 	Marshaller con = new Marshaller();
-//	private OutputStream outputStream;
-//	private InputStream inputStream;
 	private DataOutputStream dataOutputStream;
 	private DataInputStream dataInputStream;
 	private int iterationAmount;
@@ -44,7 +42,6 @@ public class TCPServerWorker implements Runnable, Subtasks {
 
 			socket.close();
 		} catch (IOException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
@@ -84,15 +81,12 @@ public class TCPServerWorker implements Runnable, Subtasks {
 			byte[] dataBlobReceived = new byte[messageDataLength];
 			dataInputStream.readFully(dataBlobReceived);
 			
-//			System.out.println("3) Server received: " + dataBlobReceived);
-			
 			dataOutputStream.writeInt(dataBlobReceived.length);
 			dataOutputStream.flush();
 			dataOutputStream.writeInt(dataBlobLength);
 			dataOutputStream.flush();
 			dataOutputStream.write(dataBlobReceived);
 			dataOutputStream.flush();
-//			System.out.println("Server sent dataBlob back");	
 		}
 		
 		System.out.println("Subtask 3) Server-" + id + " finished!");

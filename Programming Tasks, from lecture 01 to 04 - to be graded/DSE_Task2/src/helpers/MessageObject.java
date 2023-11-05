@@ -16,7 +16,7 @@ public class MessageObject {
 		senderName = sender;
 		timestamp = currentTime;
 		dataBlob = new byte[dataBlobSize];
-//		System.out.println("Datablobsize: " + dataBlobSize);
+
 		Arrays.fill(dataBlob, (byte) 0);
 		
 	}

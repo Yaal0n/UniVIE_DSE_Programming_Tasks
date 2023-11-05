@@ -9,7 +9,6 @@ public class Marshaller {
 	
 	public byte[] marshallMessageObject(MessageObject message) {
 	    String result = message.getSenderName() + "," + message.getNumber() + "," + message.getTimestamp() + "," + message.getDataBlob().length;
-//	    System.out.println("Marshalling " + message + " into: " + result.getBytes());;
 	    
 	    byte[] messageData = result.getBytes(StandardCharsets.UTF_8);
 	    byte[] marshalledDataBlob = message.getDataBlob();
@@ -17,7 +16,7 @@ public class Marshaller {
 	    byte[] combinedData = new byte[messageData.length + marshalledDataBlob.length];
 	    System.arraycopy(messageData, 0, combinedData, 0, messageData.length);
 	    System.arraycopy(marshalledDataBlob, 0, combinedData, messageData.length, marshalledDataBlob.length);
-//	    System.out.println("messageDate size: " + messageData.length + " marshalledDataBlob size: " + marshalledDataBlob.length + ", combined: " + combinedData.length);
+
 	    return combinedData;
 	}
 	

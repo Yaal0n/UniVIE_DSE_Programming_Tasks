@@ -1,0 +1,16 @@
+Running everything concurrently only works for TCP due to creating a new Socket everytime a new request comes in (serversocket.accept()). 
+With a DataGramSocket this is not possible, because it's not designed for multiple threads to listen on the same socket simultaneously.
+Additionally to be able to send big dataBlob sizes with UDP, the code has to be adjusted.
+
+To execute the task:
+	first run ServerHandler, then run ClientHandler
+	
+To change the transfer protocol:
+	set protocolType in ClientHandler + ServerHandler to tcp/udp
+
+To change amount of clients:
+	change clientAmount in ClientHandler and change serverAmount in ServerHandler to the same number
+
+To change dataBlobSize:
+	change amountKibiByte in SimpleTCPCLient
+

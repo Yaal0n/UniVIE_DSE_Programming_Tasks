@@ -22,16 +22,14 @@ public class SimpleTCPClient implements Runnable, Subtasks{
 	private Marshaller converter = new Marshaller();
 	private int iterationAmount;
 	private int id; 
-//	Socket socket;
-//	OutputStream outputStream;	
 	DataOutputStream dataOutputStream;
-//	InputStream inputStream;
 	DataInputStream dataInputStream; 
 	
 	public SimpleTCPClient(int messageAmount, int clientID) {
 		iterationAmount = messageAmount;
 		id = clientID;
 	}
+	
 	@Override
 	public void run() {
 		try (Socket socket = new Socket("localhost", port);
@@ -40,11 +38,8 @@ public class SimpleTCPClient implements Runnable, Subtasks{
 				InputStream inStream = socket.getInputStream();
 				DataInputStream dataIn = new DataInputStream(inStream); 
 			) {
-			 
-//			socket = localHostSocket;
-//			outputStream = outStream;
+
 			dataOutputStream = dataOut;
-//			inputStream = inStream;
 			dataInputStream = dataIn;
 			
 			subtask1();
