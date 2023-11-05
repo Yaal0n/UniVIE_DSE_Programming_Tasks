@@ -1,0 +1,8 @@
+package main;
+
+public class RemotingError extends Exception {
+	public RemotingError() {
+		super("Sending request gone wrong!");
+	}
+
+}
