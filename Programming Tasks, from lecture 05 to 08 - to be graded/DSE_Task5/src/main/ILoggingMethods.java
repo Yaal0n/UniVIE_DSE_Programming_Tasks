@@ -1,8 +1,10 @@
 package main;
 
+import java.util.Set;
+
 public interface ILoggingMethods {
 	public void logSingleEntry(LogEntry log);
-	public void removeOldLogs(int amountToRemove);
-	public void addLogsInBulk(LogEntry[] logBulk);
+	public boolean removeOldLogs(int amountToRemove);
+	public boolean addLogsInBulk(Set<LogEntry> logBulk);
 	public LogEntry[] search(String searchTerm);
 }

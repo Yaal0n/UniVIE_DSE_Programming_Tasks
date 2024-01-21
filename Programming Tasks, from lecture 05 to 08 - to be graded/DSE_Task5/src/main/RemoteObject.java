@@ -3,44 +3,64 @@ package main;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
+import java.util.Set;
 
 public class RemoteObject implements ILoggingMethods{
 	private LogEntry[] storage = new LogEntry[0];
 	private int nextEntryPointer = 0;
+	private final int reserveDelayTime = 500;
 
 	@Override
 	public void logSingleEntry(LogEntry entry) {
-		assert (!Objects.isNull(entry));
 		increaseLogStorage(1);
 		storage[nextEntryPointer++] = entry;
-		System.out.println("Log: " + entry.toString() + " is stored!");
+		System.out.println(this.toString());
 	}
 
 	@Override
-	public void removeOldLogs(int amountToRemove) {
-		assert (amountToRemove > 0);
+	public boolean removeOldLogs(int amountToRemove) {
+		System.out.println("Removing logs \n");
+	    if (amountToRemove <= 0 || amountToRemove > nextEntryPointer) {
+	        return false; 
+	    }
 
-		amountToRemove = Math.min(amountToRemove, nextEntryPointer);
+	    int preserveCount = nextEntryPointer - amountToRemove;
 
-		int preserveAtIndex = 0;
-		for (int i = amountToRemove; i < nextEntryPointer; i++) {
-			storage[preserveAtIndex++] = storage[i];
-		}
+	    for (int i = 0; i < preserveCount; i++) {
+	        storage[i] = storage[i + amountToRemove];
+	    }
 
-		nextEntryPointer -= amountToRemove;
-		for (int i = nextEntryPointer; i < storage.length; i++) {
-			storage[i] = null;
-		}
+	    nextEntryPointer = preserveCount;
+
+	    for (int i = preserveCount; i < storage.length; i++) {
+	        storage[i] = null;
+	    }
+	    System.out.println("LogStorage after removal: " + this.toString());
+	    return true;
 	}
 
 	@Override
-	public void addLogsInBulk(LogEntry[] logBulk) {
-		assert (!Objects.isNull(logBulk));
-
-		increaseLogStorage(logBulk.length);
-		for (int i = 0; i < logBulk.length; i++) {
-			logSingleEntry(logBulk[i]);
+	public boolean addLogsInBulk(Set<LogEntry> logBulk) {
+		int previousSize = storage.length;
+		increaseLogStorage(logBulk.size());
+		for(LogEntry log:logBulk) {
+			logSingleEntry(log);
+			imitateReserveDelay();
 		}
+
+		
+		int sizeAfterAdd = storage.length;
+		
+		return sizeAfterAdd > previousSize;
+	}
+
+	private void imitateReserveDelay() {
+		try {
+			Thread.sleep(reserveDelayTime);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		
 	}
 
 	@Override
@@ -58,7 +78,6 @@ public class RemoteObject implements ILoggingMethods{
 	}
 
 	private int increaseLogStorage(int increaseBy) {
-		assert (increaseBy > 0);
 
 		int oldStorageSpace = storage.length;
 		int newStorageSpace = nextEntryPointer + increaseBy;

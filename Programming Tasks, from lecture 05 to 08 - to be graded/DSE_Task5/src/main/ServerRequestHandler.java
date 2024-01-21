@@ -4,67 +4,101 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.net.ContentHandlerFactory;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketException;
 
 
 public class ServerRequestHandler {
 	private final static int udpPort = 1000;
-	private final static int tcpPort = 1001;
+	private final static int tcpPort = 1254;
 	private final static Invoker invoker = new Invoker();
+	private final static int amountLogsToStore = 10;
+	private final static int spaceReserveDelay = 5000;
 
 	public static void main(String[] args) throws RemotingError, MethodNotFoundException {
-		handleFireAndForget();
-//		ServerSocket serverSocket = null;
-//		
-//		try {
-//			serverSocket = new ServerSocket(tcpPort);
-//		} catch (IOException e) {
-//			e.printStackTrace();
-//		}
-//		
-//		while(true) {
-//			try (Socket requestSocket = serverSocket.accept();
-//					OutputStream outStream = requestSocket.getOutputStream();
-//					InputStream inStream = requestSocket.getInputStream();
-//					DataOutputStream dataOutStream = new DataOutputStream(outStream);
-//					DataInputStream dataInStream = new DataInputStream(inStream);
-//					){
-//				int dataLength = dataInStream.readInt();
-//				byte[] receivedMessage = new byte[dataLength];
-//				dataInStream.readFully(receivedMessage);
-//				
-//				byte[] reply = invoker.receiveRequest(receivedMessage);
-//				int replyLength = reply.length;
-//				
-//				dataOutStream.writeInt(replyLength);
-//				dataOutStream.flush();
-//				dataOutStream.write(reply);
-//				dataOutStream.flush();
-//				
-//				System.out.println("Server sends: " + new String(reply) + " bytes: " + reply);
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//			} 
-//		}
+		try (DatagramSocket udpSocket = new DatagramSocket(udpPort)){
+			for(int i = 0; i < amountLogsToStore; i++) {
+				handleFireAndForget(udpSocket);	
+			}
+		} catch (SocketException e) {
+			e.printStackTrace();
+		}
+		
+		ServerSocket tcpSocket = null;
+		try {
+			tcpSocket = new ServerSocket(tcpPort);
+			handleSyncWithServer(tcpSocket.accept());
+			handlePolling(tcpSocket.accept());
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 		
 	}
 	
-	private static void handleFireAndForget() {
-		try (DatagramSocket udpSocket = new DatagramSocket(udpPort)) {
+	private static void handlePolling(Socket requestSocket) {
+		try(OutputStream outStream = requestSocket.getOutputStream();
+				InputStream inStream = requestSocket.getInputStream();
+				DataOutputStream dataOutStream = new DataOutputStream(outStream);
+				DataInputStream dataInStream = new DataInputStream(inStream);
+				){
+	
+			int dataLength = dataInStream.readInt();
+			byte[] receivedMessage = new byte[dataLength];
+			dataInStream.readFully(receivedMessage);
+			
+			byte[] response = invoker.handleThirdUseCase(receivedMessage);
+			dataOutStream.writeInt(response.length);
+			dataOutStream.flush();
+			dataOutStream.write(response);
+			dataOutStream.flush();
+		} catch (IOException e) {
+			e.printStackTrace();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+	}
+
+
+	private static void handleFireAndForget(DatagramSocket udpSocket) {
+		try {
 			byte[] requestBuffer = new byte[1000];
 			DatagramPacket request = new DatagramPacket(requestBuffer, requestBuffer.length);
 			udpSocket.receive(request);
 			
-			invoker.receiveRequest(requestBuffer);
+			invoker.handleFirstuseCase(requestBuffer);
 			
 		} catch (Exception e) {
-			// TODO: handle exception
+			e.printStackTrace();
 		}
 		
+	}
+	
+	private static void handleSyncWithServer(Socket requestSocket) {
+		try(OutputStream outStream = requestSocket.getOutputStream();
+				InputStream inStream = requestSocket.getInputStream();
+				DataOutputStream dataOutStream = new DataOutputStream(outStream);
+				DataInputStream dataInStream = new DataInputStream(inStream);
+				){
+	
+			int dataLength = dataInStream.readInt();
+			byte[] receivedMessage = new byte[dataLength];
+			dataInStream.readFully(receivedMessage);
+			
+			byte[] response = invoker.handleSecondUseCase(receivedMessage);
+			dataOutStream.writeInt(response.length);
+			dataOutStream.flush();
+			dataOutStream.write(response);
+			dataOutStream.flush();
+		} catch (IOException e) {
+			e.printStackTrace();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+			
 	}
 		
 

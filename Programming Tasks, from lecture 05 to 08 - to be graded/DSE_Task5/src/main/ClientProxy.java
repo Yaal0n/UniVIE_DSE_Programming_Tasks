@@ -1,5 +1,7 @@
 package main;
 
+import java.util.Set;
+
 public class ClientProxy implements ILoggingMethods{
 	private Requestor requestor = new Requestor();
 
@@ -10,21 +12,26 @@ public class ClientProxy implements ILoggingMethods{
 	}
 
 	@Override
-	public void removeOldLogs(int amountToRemove) {
-		// TODO Auto-generated method stub
-		
+	public boolean removeOldLogs(int amountToRemove) {
+		RequestMessage<Integer> logRequest = new RequestMessage<>(KnownMethods.removeOldLogs, amountToRemove);
+		return requestor.secondUseCase(logRequest);
 	}
 
 	@Override
-	public void addLogsInBulk(LogEntry[] logBulk) {
-		// TODO Auto-generated method stub
-		
+	public boolean addLogsInBulk(Set<LogEntry> logBulk) {
+		RequestMessage<Set<LogEntry>> logRequest = new RequestMessage<Set<LogEntry>>(KnownMethods.addLogsInBulk, logBulk);
+		requestor.thirdUseCase(logRequest);
+		return false;
 	}
 
 	@Override
 	public LogEntry[] search(String searchTerm) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+	
+	public PollObject getPollObject() {
+		return requestor.getPollObject();
 	}
 	
 	
