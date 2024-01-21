@@ -1,41 +1,28 @@
 package main;
-import java.lang.reflect.Method;
+
 
 public class Invoker {
 	private RemoteObject remoteObject = new RemoteObject();
 
-	public byte[] receiveRequest(byte[] receivedMessage) throws RemotingError {
-		Request receivedRequest = converter.unMarshallRequest(receivedMessage);
+	public void receiveRequest(byte[] receivedMessage) throws Exception {
+		RequestMessage<LogEntry> receivedRequest = IMarshall.unmarshall(receivedMessage);
+		KnownMethods methodName = receivedRequest.getMethod();
 		
-		String methodName = receivedRequest.getMethodName();
-		String message = receivedRequest.getMessage();
-		
-		Class<?>[] parameterTypes = new Class<?>[]{String.class};
-		
-		if(methodName.isBlank() || message.isBlank()) {
-			throw new RemotingError();
+		if(methodName == null) {
+			throw new RemotingError("Received RequestMessage didn't contain any method name!");
 		}
-		
-		Method method = null;
-		
-		Reply reply = null;
-		
-		try {
-			method = remoteObject.getClass().getMethod(methodName, parameterTypes);
-			
-
-			String invokeResult = (String) method.invoke(remoteObject, message);
-			reply = new Reply(invokeResult, ErrorCode.OK);
-		} catch (Exception e) {
-			e.printStackTrace();
+		System.out.println("Calling invoker");
+		switch (methodName) {
+		case singleLog:
+			LogEntry logToStore = receivedRequest.getRequestData();
+			remoteObject.logSingleEntry(logToStore);
+			break;
+		default:
+			break;
 		}
-		
-		if(method == null) {
-			reply = new Reply("Method with given method name not found!", ErrorCode.FAIL);
-		}
+		LogEntry logToStore = receivedRequest.getRequestData();
 		
 		
-		return converter.marshallReply(reply);
 	}
 
 }

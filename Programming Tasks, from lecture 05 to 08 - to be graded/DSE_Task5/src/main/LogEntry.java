@@ -1,6 +1,6 @@
 package main;
 
-public class LogEntry {
+public class LogEntry implements IMarshall{
 	private final String logEntry;
 
 	@Override

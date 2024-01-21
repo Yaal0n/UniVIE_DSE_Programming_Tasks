@@ -13,6 +13,7 @@ public class RemoteObject implements ILoggingMethods{
 		assert (!Objects.isNull(entry));
 		increaseLogStorage(1);
 		storage[nextEntryPointer++] = entry;
+		System.out.println("Log: " + entry.toString() + " is stored!");
 	}
 
 	@Override

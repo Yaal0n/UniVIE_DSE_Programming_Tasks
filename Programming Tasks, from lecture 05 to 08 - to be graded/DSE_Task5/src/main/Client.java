@@ -5,9 +5,8 @@ public class Client {
 	
 	public static void main(String[] args) {
 		try {
-			System.out.println(clientProxy.hello("DSE"));
-			System.out.println(clientProxy.goodbye("DSE"));
-			clientProxy.doesntExistOnServer();
+			LogEntry firstUseCaseLog = new LogEntry("Single LogEntry log");
+			clientProxy.logSingleEntry(firstUseCaseLog);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

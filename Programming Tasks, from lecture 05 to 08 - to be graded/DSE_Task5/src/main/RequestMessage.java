@@ -14,6 +14,10 @@ public class RequestMessage<T> implements IMarshall {
 	public T getRequestData() {
 		return requestData;
 	}
+	
+	public KnownMethods getMethod() {
+		return method;
+	}
 }
 
  
