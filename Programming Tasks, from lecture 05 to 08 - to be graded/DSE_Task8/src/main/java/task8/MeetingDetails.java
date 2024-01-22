@@ -1,13 +1,22 @@
-package com.example.demo;
+package task8;
 
 
 public class MeetingDetails {
+	private EMeetingPurpose meetingPurpose;
 	private String meetingID;
     private String startTime;
     private String finishTime;
     
     
-    public String getMeetingID() {
+    public EMeetingPurpose getMeetingPurpose() {
+		return meetingPurpose;
+	}
+
+	public void setMeetingPurpose(EMeetingPurpose meetingPurpose) {
+		this.meetingPurpose = meetingPurpose;
+	}
+
+	public String getMeetingID() {
 		return meetingID;
 	}
 
@@ -30,6 +39,14 @@ public class MeetingDetails {
 	public void setFinishTime(String finishTime) {
 		this.finishTime = finishTime;
 	}
+
+	@Override
+	public String toString() {
+		return "MeetingDetails [meetingPurpose=" + meetingPurpose.toString() + ", meetingID=" + meetingID + ", startTime=" + startTime + ", finishTime=" + finishTime
+				+ "]";
+	}
+	
+	
     
 }
 

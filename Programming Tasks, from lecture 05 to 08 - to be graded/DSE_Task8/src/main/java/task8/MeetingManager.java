@@ -1,4 +1,4 @@
-package com.example.demo;
+package task8;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,5 +20,18 @@ public class MeetingManager {
 	 public void updateMeeting(String meetingId, MeetingDetails meetingDetails) {
 		 meetings.put(meetingId, meetingDetails);
 	 }
+	 
+	 public boolean doesMeetingExist(String meetingID) {
+		 return meetings.containsKey(meetingID);
+	 }
 
+	 public String getMeetingsOverview() {
+		 String result = "";
+		 
+		 for(Map.Entry<String, MeetingDetails> meeting:meetings.entrySet()) {
+			 result += meeting.getValue().toString() + "\n";
+		 }
+		 
+		 return result;
+	 } 
 }
