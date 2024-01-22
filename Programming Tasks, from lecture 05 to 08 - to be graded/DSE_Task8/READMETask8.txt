@@ -7,4 +7,5 @@ To test the application:
 	6. after executing updateMeetings all meetings are in the response/terminal
 	7. check eclipse terminal => different consumers print the notifications they received => E.g.: BoardMeetingConsumer only receives notification/message when boardMeeting is created/updated
 
-I also added screenshots of the single steps for further clarification
+I had to add execute permissions to both .sh files with "chmod +x updateMeetings.sh", also added screenshots of the single steps for further clarification.
+

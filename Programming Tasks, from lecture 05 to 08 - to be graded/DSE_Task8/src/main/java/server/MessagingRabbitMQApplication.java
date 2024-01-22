@@ -1,4 +1,4 @@
-package task8;
+package server;
 
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
@@ -11,8 +11,16 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.ComponentScan;
+
+import consumers.BoardMeetingConsumer;
+import consumers.BookingMeetingConsumer;
+import consumers.HRMeetingConsumer;
+import consumers.ShareholderMeetingConsumer;
+import consumers.SupervisorMeetingConsumer;
 
 @SpringBootApplication
+@ComponentScan(basePackages = {"server", "consumers"})
 public class MessagingRabbitMQApplication {
 
   static final String topicExchangeName = "spring-boot-exchange";
@@ -122,26 +130,8 @@ public class MessagingRabbitMQApplication {
     return container;
   }
 
-//  @Bean
-//  SimpleMessageListenerContainer container(ConnectionFactory connectionFactory,
-//      MessageListenerAdapter listenerAdapter) {
-//    SimpleMessageListenerContainer container = new SimpleMessageListenerContainer();
-//    container.setConnectionFactory(connectionFactory);
-//    container.setQueueNames(queueName);
-//    container.setMessageListener(listenerAdapter);
-//    return container;
-//  }
-
-//  @Bean
-//  MessageListenerAdapter listenerAdapter(IConsumer receiver) {
-//    return new MessageListenerAdapter(receiver, "receiveMessage");
-//  }
-
   public static void main(String[] args) throws InterruptedException {
-//    while(true) {
-    	SpringApplication.run(MessagingRabbitMQApplication.class, args);
-//    }
-    
+	  SpringApplication.run(MessagingRabbitMQApplication.class, args);
   }
 
 }

@@ -1,4 +1,4 @@
-package task8;
+package helpers;
 
 public enum EMeetingPurpose {
 	HRMeeting,

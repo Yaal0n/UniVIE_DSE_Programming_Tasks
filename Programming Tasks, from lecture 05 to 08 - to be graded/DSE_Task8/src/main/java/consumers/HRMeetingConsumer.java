@@ -1,4 +1,4 @@
-package task8;
+package consumers;
 
 import org.springframework.stereotype.Component;
 

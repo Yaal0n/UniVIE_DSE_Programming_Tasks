@@ -1,5 +1,4 @@
-package task8;
-
+package helpers;
 
 public class MeetingDetails {
 	private EMeetingPurpose meetingPurpose;
