@@ -1,5 +1,4 @@
-package main;
-
+package helpers;
 
 public class RequestMessage<T> implements IMarshall {
 	private final KnownMethods method;

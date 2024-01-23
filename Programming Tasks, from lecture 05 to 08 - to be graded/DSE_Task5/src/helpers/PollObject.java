@@ -1,4 +1,4 @@
-package main;
+package helpers;
 
 public class PollObject<T> {
     private T result;
@@ -7,7 +7,7 @@ public class PollObject<T> {
     public synchronized void setResult(T result) {
         this.result = result;
         this.isComplete = true;
-        notifyAll(); // Notify any waiting threads
+        notifyAll();
     }
 
     public synchronized T getResult() {
@@ -20,8 +20,8 @@ public class PollObject<T> {
 
     public synchronized void waitForResult() {
         while (!isComplete) {
-        	System.out.println("Waiting for pollObject result");
             try {
+            	System.out.println("Polling result...");
                 wait();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();

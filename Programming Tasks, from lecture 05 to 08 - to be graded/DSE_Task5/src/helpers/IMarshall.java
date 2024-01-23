@@ -1,4 +1,4 @@
-package main;
+package helpers;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;

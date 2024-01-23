@@ -1,4 +1,4 @@
-package main;
+package helpers;
 
 public class ResponseMessage<T> implements IMarshall {
 

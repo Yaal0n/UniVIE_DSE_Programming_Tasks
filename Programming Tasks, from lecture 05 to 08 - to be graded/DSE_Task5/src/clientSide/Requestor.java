@@ -1,6 +1,14 @@
-package main;
+package clientSide;
 
 import java.util.Set;
+
+import exceptions.RemotingError;
+import helpers.IMarshall;
+import helpers.KnownMethods;
+import helpers.LogEntry;
+import helpers.PollObject;
+import helpers.RequestMessage;
+import helpers.ResponseMessage;
 
 public class Requestor {
 	private ClientRequestHandler requestHandler = new ClientRequestHandler();
@@ -9,7 +17,7 @@ public class Requestor {
 	public void firstUseCase(RequestMessage<LogEntry> logRequest) {
 		try {
 			byte[] requestData = logRequest.marshall();
-			requestHandler.fireAndForget(requestData);
+			requestHandler.sendWithUDP(requestData);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -19,7 +27,7 @@ public class Requestor {
 		boolean removeSuccess = true;
 		try {
 			byte[] requestData = logRequest.marshall();
-			byte[] receivedResponse = requestHandler.syncWithServer(requestData);
+			byte[] receivedResponse = requestHandler.sendWithTCP(requestData);
 			ResponseMessage<Boolean> serverResponse = IMarshall.unmarshall(receivedResponse);
 			removeSuccess = serverResponse.getResponseData();
 			
@@ -39,7 +47,7 @@ public class Requestor {
             try {
                 byte[] requestData = logBulk.marshall();
                 
-                byte[] receivedResponse = requestHandler.syncWithServer(requestData);
+                byte[] receivedResponse = requestHandler.sendWithTCP(requestData);
                 ResponseMessage<Boolean> serverResponse = IMarshall.unmarshall(receivedResponse);
                 boolean addBulkSuccess = serverResponse.getResponseData();
                 
@@ -61,7 +69,7 @@ public class Requestor {
 		
 		try {
 			byte[] requestData = request.marshall();
-			byte[] response = requestHandler.syncWithServer(requestData);
+			byte[] response = requestHandler.sendWithTCP(requestData);
 			ResponseMessage<LogEntry[]> serverResponse = IMarshall.unmarshall(response);
 			result = serverResponse.getResponseData();
 		} catch (Exception e) {

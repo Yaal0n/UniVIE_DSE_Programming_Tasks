@@ -1,9 +1,12 @@
-package main;
+package serverSide;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Set;
+
+import helpers.ILoggingMethods;
+import helpers.LogEntry;
 
 public class RemoteObject implements ILoggingMethods{
 	private LogEntry[] storage = new LogEntry[0];
@@ -14,40 +17,41 @@ public class RemoteObject implements ILoggingMethods{
 	public void logSingleEntry(LogEntry entry) {
 		increaseLogStorage(1);
 		storage[nextEntryPointer++] = entry;
-		System.out.println(this.toString());
+		System.out.println("Current LogStorage: " + this.toString());
 	}
-
+	
 	@Override
 	public boolean removeOldLogs(int amountToRemove) {
-		System.out.println("Removing logs \n");
+	    System.out.println("\n Removing logs \n");
 	    if (amountToRemove <= 0 || amountToRemove > nextEntryPointer) {
-	        return false; 
+	        return false;
 	    }
 
 	    int preserveCount = nextEntryPointer - amountToRemove;
 
-	    for (int i = 0; i < preserveCount; i++) {
-	        storage[i] = storage[i + amountToRemove];
-	    }
+	    LogEntry[] newStorage = new LogEntry[preserveCount];
 
+	    System.arraycopy(storage, amountToRemove, newStorage, 0, preserveCount);
+
+	    storage = newStorage;
 	    nextEntryPointer = preserveCount;
 
-	    for (int i = preserveCount; i < storage.length; i++) {
-	        storage[i] = null;
-	    }
 	    System.out.println("LogStorage after removal: " + this.toString());
 	    return true;
 	}
 
+
 	@Override
 	public boolean addLogsInBulk(Set<LogEntry> logBulk) {
+		System.out.println("Adding logs in bulk \n");
+		
 		int previousSize = storage.length;
-		increaseLogStorage(logBulk.size());
+		
 		for(LogEntry log:logBulk) {
+			increaseLogStorage(1);
 			logSingleEntry(log);
 			imitateReserveDelay();
 		}
-
 		
 		int sizeAfterAdd = storage.length;
 		
@@ -65,7 +69,6 @@ public class RemoteObject implements ILoggingMethods{
 
 	@Override
 	public LogEntry[] search(String searchTerm) {
-		System.out.println("SEARCHING FOR LOGENTRIES");
 		var matchingEntries = new ArrayList<>();
 
 		for (int i = 0; i < nextEntryPointer; i++) {
@@ -75,7 +78,6 @@ public class RemoteObject implements ILoggingMethods{
 			}
 		}
 		
-		System.out.println("SEARCH RESULT SIZE: " + matchingEntries.size());
 		return matchingEntries.toArray(new LogEntry[matchingEntries.size()]);
 	}
 

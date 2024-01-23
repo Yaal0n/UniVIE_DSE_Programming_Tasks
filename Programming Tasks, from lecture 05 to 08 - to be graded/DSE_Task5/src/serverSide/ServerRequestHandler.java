@@ -1,4 +1,4 @@
-package main;
+package serverSide;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -9,6 +9,9 @@ import java.net.DatagramSocket;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketException;
+
+import exceptions.MethodNotFoundException;
+import exceptions.RemotingError;
 
 
 public class ServerRequestHandler {

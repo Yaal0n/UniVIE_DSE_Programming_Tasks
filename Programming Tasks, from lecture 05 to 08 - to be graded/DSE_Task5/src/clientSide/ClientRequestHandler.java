@@ -1,4 +1,4 @@
-package main;
+package clientSide;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.InputStream;
@@ -12,7 +12,7 @@ public class ClientRequestHandler {
 	private final int udpPort = 1000;
 	private final int tcpPort = 1254;
 
-	public void fireAndForget(byte[] requestData) {
+	public void sendWithUDP(byte[] requestData) {
 		try (DatagramSocket udpSocket = new DatagramSocket()){
 			InetAddress host = InetAddress.getByName("localhost");
 			DatagramPacket request = new DatagramPacket(requestData, requestData.length, host, udpPort);
@@ -23,7 +23,7 @@ public class ClientRequestHandler {
 		}
 	}
 
-	public byte[] syncWithServer(byte[] requestData) {
+	public byte[] sendWithTCP(byte[] requestData) {
 		byte[] serverResponse = null;
 		try (Socket tcpSocket = new Socket("localhost", tcpPort);
 				OutputStream outStream = tcpSocket.getOutputStream();

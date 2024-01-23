@@ -1,6 +1,12 @@
-package main;
+package clientSide;
 
 import java.util.Set;
+
+import helpers.ILoggingMethods;
+import helpers.KnownMethods;
+import helpers.LogEntry;
+import helpers.PollObject;
+import helpers.RequestMessage;
 
 public class ClientProxy implements ILoggingMethods{
 	private Requestor requestor = new Requestor();

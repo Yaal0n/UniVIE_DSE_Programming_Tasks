@@ -1,4 +1,4 @@
-package main;
+package helpers;
 
 public class LogEntry implements IMarshall{
 	private final String logEntry;
@@ -19,7 +19,6 @@ public class LogEntry implements IMarshall{
 	}
 
 	public boolean matchesSearchTerm(String searchTerm) {
-		System.out.println("LOG ENTRY SEARCHTERM: " + searchTerm);
 		return logEntry.contains(searchTerm);
 	}
 }
