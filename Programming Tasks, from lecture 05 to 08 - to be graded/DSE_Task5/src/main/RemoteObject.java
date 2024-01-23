@@ -65,6 +65,7 @@ public class RemoteObject implements ILoggingMethods{
 
 	@Override
 	public LogEntry[] search(String searchTerm) {
+		System.out.println("SEARCHING FOR LOGENTRIES");
 		var matchingEntries = new ArrayList<>();
 
 		for (int i = 0; i < nextEntryPointer; i++) {
@@ -73,7 +74,8 @@ public class RemoteObject implements ILoggingMethods{
 				matchingEntries.add(logEntry);
 			}
 		}
-
+		
+		System.out.println("SEARCH RESULT SIZE: " + matchingEntries.size());
 		return matchingEntries.toArray(new LogEntry[matchingEntries.size()]);
 	}
 

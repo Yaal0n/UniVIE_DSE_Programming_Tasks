@@ -51,6 +51,24 @@ public class Invoker {
 		
 		return convertedResponse;
 	}
+
+	public byte[] handleFourthUseCase(byte[] receivedMessage) throws Exception {
+		RequestMessage<String> request = IMarshall.unmarshall(receivedMessage);
+		KnownMethods methodName = request.getMethod();
+		
+		if(methodName == null) {
+			throw new RemotingError("Received RequestMessage didn't contain any method name!");
+		}
+		
+		String searchTerm = request.getRequestData();
+		LogEntry[] result = remoteObject.search(searchTerm);
+		
+		ResponseMessage<LogEntry[]> serverResponse = new ResponseMessage<LogEntry[]>(result);
+		byte[] convertedResponse = serverResponse.marshall();
+		
+		return convertedResponse;
+		
+	}
 	
 	
 }

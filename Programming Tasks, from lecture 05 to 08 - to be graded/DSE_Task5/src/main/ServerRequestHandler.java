@@ -16,7 +16,6 @@ public class ServerRequestHandler {
 	private final static int tcpPort = 1254;
 	private final static Invoker invoker = new Invoker();
 	private final static int amountLogsToStore = 10;
-	private final static int spaceReserveDelay = 5000;
 
 	public static void main(String[] args) throws RemotingError, MethodNotFoundException {
 		try (DatagramSocket udpSocket = new DatagramSocket(udpPort)){
@@ -32,6 +31,7 @@ public class ServerRequestHandler {
 			tcpSocket = new ServerSocket(tcpPort);
 			handleSyncWithServer(tcpSocket.accept());
 			handlePolling(tcpSocket.accept());
+			handleCallbackRequest(tcpSocket.accept());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -89,6 +89,29 @@ public class ServerRequestHandler {
 			dataInStream.readFully(receivedMessage);
 			
 			byte[] response = invoker.handleSecondUseCase(receivedMessage);
+			dataOutStream.writeInt(response.length);
+			dataOutStream.flush();
+			dataOutStream.write(response);
+			dataOutStream.flush();
+		} catch (IOException e) {
+			e.printStackTrace();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}			
+	}
+	
+	private static void handleCallbackRequest(Socket requestSocket) {
+		try(OutputStream outStream = requestSocket.getOutputStream();
+				InputStream inStream = requestSocket.getInputStream();
+				DataOutputStream dataOutStream = new DataOutputStream(outStream);
+				DataInputStream dataInStream = new DataInputStream(inStream);
+				){
+	
+			int dataLength = dataInStream.readInt();
+			byte[] receivedMessage = new byte[dataLength];
+			dataInStream.readFully(receivedMessage);
+			
+			byte[] response = invoker.handleFourthUseCase(receivedMessage);
 			dataOutStream.writeInt(response.length);
 			dataOutStream.flush();
 			dataOutStream.write(response);

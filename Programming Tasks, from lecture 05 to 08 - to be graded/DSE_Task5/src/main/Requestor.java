@@ -49,12 +49,26 @@ public class Requestor {
                 pollObject.setResult(false); 
             }
         }).start();
-
-        
     }
 
 	public PollObject getPollObject() {
 		return pollObject;
+	}
+
+	public LogEntry[] fourthUseCase(String searchTerm) {
+		RequestMessage<String> request = new RequestMessage<String>(KnownMethods.searchLogs, searchTerm);
+		LogEntry[] result = null;
+		
+		try {
+			byte[] requestData = request.marshall();
+			byte[] response = requestHandler.syncWithServer(requestData);
+			ResponseMessage<LogEntry[]> serverResponse = IMarshall.unmarshall(response);
+			result = serverResponse.getResponseData();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		return result;
 	}
 	
 	

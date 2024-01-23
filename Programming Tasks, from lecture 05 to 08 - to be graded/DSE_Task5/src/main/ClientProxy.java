@@ -26,8 +26,7 @@ public class ClientProxy implements ILoggingMethods{
 
 	@Override
 	public LogEntry[] search(String searchTerm) {
-		// TODO Auto-generated method stub
-		return null;
+		return requestor.fourthUseCase(searchTerm);
 	}
 	
 	public PollObject getPollObject() {

@@ -30,7 +30,25 @@ public class Client {
 			statusBulkAdd.waitForResult();
 			
 			System.out.println("Adding logBulk status: " + statusBulkAdd.getResult());
-	
+			
+			String searchTerm = "LogEntry number 6";
+			
+			SearchCallBackObject callback = new SearchCallBackObject() {
+				@Override
+				public void onResult(LogEntry[] result) {
+					System.out.println("Callback received result! \n");
+					for(LogEntry entry:result) {
+						System.out.println(entry.toString());
+					}
+					System.out.println("\n");
+				}
+			};
+			
+			new Thread(() -> {
+				LogEntry[] result = clientProxy.search(searchTerm);
+		    	callback.onResult(result); 
+			}).start();
+			System.out.println("Asynchronous test");
 			
 			
 		} catch (Exception e) {
