@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+option java_package = "cipherService";
+
+
+service cipherService {
+	rpc encryptMessage(TextMessage) returns (EncryptedMessage) {};
+	rpc decryptMessage(EncryptedMessage) returns (TextMessage) {};
+}
+
+message TextMessage {
+	string content = 1;
+}
+
+message EncryptedMessage {
+	string content = 1;
+}

@@ -4,6 +4,9 @@
 package _DSE_Task6;
 
 import org.junit.jupiter.api.Test;
+
+import DSE_Task6.Library;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class LibraryTest {
