@@ -14,55 +14,73 @@ public class CipherClient {
 
     private final cipherServiceBlockingStub blockingStub;
     private static CipherClient client;
+    private final static int messagesAmount = 50;
 
     public CipherClient(ManagedChannel channel) {
         blockingStub = cipherServiceGrpc.newBlockingStub(channel);
     }
 
-    public String encrypt(String text) {
+    public String encrypt(String text, boolean usePooling) {
         TextMessage request = TextMessage.newBuilder().setContent(text).build();
-        EncryptedMessage response = blockingStub.encryptMessage(request);
+        EncryptedMessage response = usePooling
+            ? blockingStub.encryptMessagePooling(request)
+            : blockingStub.encryptMessageStatic(request);
         return response.getContent();
     }
 
-    public String decrypt(String encryptedText) {
+    public String decrypt(String encryptedText, boolean usePooling) {
         EncryptedMessage request = EncryptedMessage.newBuilder().setContent(encryptedText).build();
-        TextMessage response = blockingStub.decryptMessage(request);
+        TextMessage response = usePooling
+            ? blockingStub.decryptMessagePooling(request)
+            : blockingStub.decryptMessageStatic(request);
         return response.getContent();
     }
 
     public static void main(String[] args) throws Exception {
-        String target = "localhost:1234"; // Assuming the server is running on localhost and port 50051
-        ManagedChannel channel = ManagedChannelBuilder.forTarget(target)
-            .usePlaintext()
-            .build();
+        String target = "localhost:1234";
+        ManagedChannel channel = ManagedChannelBuilder.forTarget(target).usePlaintext().build();
+        String poolingPerformance;
+        String staticPerformance;
 
         try {
             client = new CipherClient(channel);
-            
-            for(int i = 0; i < 10; i++) {
-            	encryptAndDecrypt();	
-            }
-            
+            poolingPerformance = testPerformance(true);  
+            staticPerformance = testPerformance(false);  
         } finally {
             channel.shutdownNow().awaitTermination(5, java.util.concurrent.TimeUnit.SECONDS);
         }
+        System.out.println(poolingPerformance);
+        System.out.println(staticPerformance);
     }
-    
-    private static void encryptAndDecrypt() {
-    	String randomString = UUID.randomUUID().toString();
-        
-    	System.out.println("Original Text: " + randomString);
 
-        // Encrypt the text
-        String encryptedText = client.encrypt(randomString);
-        System.out.println("Encrypted Text: " + encryptedText);
-
-        // Decrypt the text
-        String decryptedText = client.decrypt(encryptedText);
-        System.out.println("Decrypted Text: " + decryptedText);
+    private static String testPerformance(boolean usePooling) {
+        String methodType = usePooling ? "Pooling" : "Static";
         
-        System.out.println("Original text equal to decrypted text: " + randomString.equals(decryptedText) + "\n");
-    	
+
+        long startTime = System.nanoTime();
+        long startMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+
+        for (int i = 0; i < messagesAmount; i++) {
+            String originalText = UUID.randomUUID().toString();
+            System.out.println("Original message: " + originalText);
+            
+            String encryptedText = client.encrypt(originalText, usePooling);
+            System.out.println("Encrypted message: " + encryptedText);
+            
+            String decryptedText = client.decrypt(encryptedText, usePooling);
+            System.out.println("Decrypted message: " + decryptedText);
+            
+            System.out.println("Original message equals decrypted message: " + originalText.equals(decryptedText) + "\n");
+        }
+
+        long endTime = System.nanoTime();
+        long endMemory = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+
+        long duration = (endTime - startTime) / 1_000_000; // Convert to milliseconds
+        long memoryUsed = (endMemory - startMemory) / 1_024; // Convert to kilobytes
+        
+        String result = "Testing " + methodType + " method: \nTime taken: " + duration + " ms \n" + "Memory used: " + memoryUsed + " KB\n";
+        
+        return result;
     }
 }

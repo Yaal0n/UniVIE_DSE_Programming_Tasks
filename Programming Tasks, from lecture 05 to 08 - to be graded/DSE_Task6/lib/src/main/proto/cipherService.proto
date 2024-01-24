@@ -4,8 +4,10 @@ option java_package = "cipherService";
 
 
 service cipherService {
-	rpc encryptMessage(TextMessage) returns (EncryptedMessage) {};
-	rpc decryptMessage(EncryptedMessage) returns (TextMessage) {};
+	rpc encryptMessageStatic(TextMessage) returns (EncryptedMessage) {};
+	rpc encryptMessagePooling(TextMessage) returns (EncryptedMessage) {};
+	rpc decryptMessagePooling(EncryptedMessage) returns (TextMessage) {};
+	rpc decryptMessageStatic(EncryptedMessage) returns (TextMessage) {};
 }
 
 message TextMessage {

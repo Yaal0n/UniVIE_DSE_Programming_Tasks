@@ -6,9 +6,16 @@ import cipherService.cipherServiceGrpc.cipherServiceImplBase;
 import io.grpc.stub.StreamObserver;
 
 public class CipherServiceServant extends cipherServiceImplBase{
+	
 	@Override
-	public void decryptMessage(EncryptedMessage request, StreamObserver<TextMessage> responseObserver) {
-		System.out.println("Invoked servant");
+	public void decryptMessageStatic(EncryptedMessage request, StreamObserver<TextMessage> responseObserver) {
+		System.out.println("Invoked servant MODE=[STATIC]");
+		decryptMessagePooling(request, responseObserver);
+	}
+
+	@Override
+	public void decryptMessagePooling(EncryptedMessage request, StreamObserver<TextMessage> responseObserver) {
+		System.out.println("Invoked servant MODE=[POOL]");
 		String decryptedContent = rot13(request.getContent());
         TextMessage response = TextMessage.newBuilder()
                 .setContent(decryptedContent)
@@ -18,8 +25,14 @@ public class CipherServiceServant extends cipherServiceImplBase{
 	}
 	
 	@Override
-	public void encryptMessage(TextMessage request, StreamObserver<EncryptedMessage> responseObserver) {
-		System.out.println("Invoked servant");
+	public void encryptMessageStatic(TextMessage request, StreamObserver<EncryptedMessage> responseObserver) {
+		System.out.println("Invoked servant MODE=[STATIC]");
+		encryptMessagePooling(request, responseObserver);
+	}
+	
+	@Override
+	public void encryptMessagePooling(TextMessage request, StreamObserver<EncryptedMessage> responseObserver) {
+		System.out.println("Invoked servant MODE=[POOL]");
 		String encryptedContent = rot13(request.getContent());
         EncryptedMessage response = EncryptedMessage.newBuilder()
                 .setContent(encryptedContent)

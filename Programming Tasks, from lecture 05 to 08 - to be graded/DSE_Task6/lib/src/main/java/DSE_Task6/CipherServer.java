@@ -5,7 +5,6 @@ import io.grpc.ServerBuilder;
 import java.io.IOException;
 
 public class CipherServer {
-//	private final ELifecycleMgmtType lifecycleType = ELifecycleMgmtType.PerRequest;
     private final int port;
     private final Server server;
 
